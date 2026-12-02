@@ -96,13 +96,14 @@ export function ColorPickerPopperBody({
               // (e.g. highlighting) and "default color"/reset in others (text)
               onSave("");
             }}
+            variant="outlined"
             size="small"
           >
             {removeColorButton}
           </Button>
         </Tooltip>
 
-        <Button onClick={onCancel} size="small">
+        <Button onClick={onCancel} variant="outlined" size="small">
           {cancelButton}
         </Button>
 
@@ -110,6 +111,8 @@ export function ColorPickerPopperBody({
           onClick={() => {
             onSave(localColor);
           }}
+          color="primary"
+          variant="outlined"
           size="small"
         >
           {saveButton}
