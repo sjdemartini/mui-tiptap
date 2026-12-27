@@ -1,0 +1,10 @@
+# Check heading anchors within and between Markdown files.
+include_fragments = "anchor-only"
+timeout = 10
+max_retries = 3
+
+exclude = [
+  '^https://tiptap\.dev/',
+  '^https://www\.npmjs\.com/',
+  '^https://codesandbox\.io/p/sandbox/mui-tiptap-demo-3zl2l6$',
+]
