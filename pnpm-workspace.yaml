@@ -9,8 +9,21 @@ overrides:
   # get-uri still requires basic-ftp v5; remove once it accepts a patched release.
   # https://github.com/patrickjuchli/basic-ftp/security/advisories/GHSA-5rfr-xx34-2xxv
   'get-uri@6>basic-ftp': ^6.2.2
+  # The link checker's Cheerio dependency still requires vulnerable majors.
+  # Remove these overrides when its dependency ranges accept patched releases.
+  # https://github.com/advisories/GHSA-wp8c-jm64-5g84
+  'parse5@7': ^8.1.1
+  # https://github.com/advisories/GHSA-42h4-gpjh-8xhf
+  'domutils@3': 4.1.2
+  # https://github.com/advisories/GHSA-4x64-245j-54h4
+  'css-what@6': ^8.1.0
 
 allowBuilds:
   '@swc/core': true
   esbuild: true
   unrs-resolver: false
+
+patchedDependencies:
+  # Restore the isTag re-export used by cheerio-select 2 and css-select 5.
+  # Remove this compatibility patch together with the domutils override.
+  domutils@4.1.2: patches/domutils@4.1.2.patch
