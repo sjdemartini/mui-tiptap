@@ -24,6 +24,17 @@ on:
     - cron: "0 9 * * 0"
 
 jobs:
+  markdown_links:
+    name: Validate Markdown links
+    # As in build_and_test, avoid duplicate checks on internal PRs.
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --no-progress '*.md'
+
   build_and_test:
     name: tiptap=${{ matrix.tiptap-version || 'current' }}, TS=${{ matrix.typescript-version || 'current' }}
     # Dedupe PRs from branches created by collaborators within this repo:
@@ -176,24 +187,6 @@ jobs:
         # but we won't enforce it, since there are too many technical/product
         # words used that are outside the standard dictionary.
         continue-on-error: true
-
-      - name: Validate markdown links
-        # Since most of our documentation is in README.md, notably with lots of
-        # internal anchor links, validate that they're formed properly. As the
-        # README and documentation is updated, we want to ensure that links
-        # remain correct. (This also checks external links, though that's a
-        # secondary concern.) Try up to 3 times to handle transient network
-        # failures.
-        run: |
-          for i in 1 2 3; do
-            pnpm run md-link:check && exit 0 || {
-              if [ $i -lt 3 ]; then
-                echo "Attempt $i failed, retrying in 10 seconds..."
-                sleep 10
-              fi
-            }
-          done
-          exit 1
 
       - name: Test
         # Run the tests and print out the coverage information. In the future,

@@ -33,8 +33,9 @@ pnpm run type:check
 pnpm run format:check  # Fix with `pnpm run format`
 pnpm run lint:check  # Auto-fix with `pnpm run lint`
 pnpm run spell:check
-pnpm run md-link:check
 ```
+
+To check links and heading anchors in the top-level Markdown files, [install Lychee](https://lychee.cli.rs/guides/getting-started/) and run `pnpm run md-link:check`. To check only local links, run `pnpm run md-link:check --offline`.
 
 ### Adding a new icon
 
