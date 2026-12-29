@@ -1,10 +1,10 @@
 /// <reference types="@tiptap/extension-link" />
 import { styled, useThemeProps, type SxProps } from "@mui/material/styles";
 import { clsx } from "clsx";
+import { useRichTextEditorContext } from "../context";
 import ControlledBubbleMenu, {
   type ControlledBubbleMenuProps,
 } from "../ControlledBubbleMenu";
-import { useRichTextEditorContext } from "../context";
 import {
   LinkMenuState,
   type LinkBubbleMenuHandlerStorage,
@@ -18,6 +18,7 @@ import {
   type LinkBubbleMenuClassKey,
   type LinkBubbleMenuClasses,
 } from "./LinkBubbleMenu.classes";
+import { saveLink } from "./saveLink";
 import ViewLinkMenuContent, {
   type ViewLinkMenuContentProps,
 } from "./ViewLinkMenuContent";
@@ -119,38 +120,7 @@ export default function LinkBubbleMenu(inProps: LinkBubbleMenuProps) {
         editor={editor}
         onCancel={editor.commands.closeLinkBubbleMenu}
         onSave={({ text, link }) => {
-          editor
-            .chain()
-            // Make sure if we're updating a link, we update the link for the
-            // full link "mark"
-            .extendMarkRange("link")
-            // Update the link href and its text content
-            .insertContent({
-              type: "text",
-              marks: [
-                {
-                  type: "link",
-                  attrs: {
-                    href: link,
-                  },
-                },
-              ],
-              text: text,
-            })
-            // Note that as of "@tiptap/extension-link" 2.0.0-beta.37 when
-            // `autolink` is on (which we want), adding the link mark directly
-            // via `insertContent` above wasn't sufficient for the link mark to
-            // be applied (though specifying it above is still necessary), so we
-            // insert the content there and call `setLink` separately here.
-            // Unclear why this separate command is necessary, but it does the
-            // trick.
-            .setLink({
-              href: link,
-            })
-            // Place the cursor at the end of the link (which requires "focus"
-            // to take effect)
-            .focus()
-            .run();
+          saveLink(editor, text, link);
 
           editor.commands.closeLinkBubbleMenu();
         }}
