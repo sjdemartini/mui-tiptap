@@ -47,16 +47,10 @@ export type UseExtensionsOptions = {
   placeholder?: string;
 };
 
-// Don't treat the end cursor as "inclusive" of the Link mark, so that users can
-// actually "exit" a link if it's the last element in the editor (see
-// https://tiptap.dev/api/schema#inclusive and
-// https://github.com/ueberdosis/tiptap/issues/2572#issuecomment-1055827817).
-// This also makes the `isActive` behavior somewhat more consistent with
-// `extendMarkRange` (as described here
-// https://github.com/ueberdosis/tiptap/issues/2535), since a link won't be
-// treated as active if the cursor is at the end of the link. After creating or
-// editing a link with the link menu, the cursor is placed at the end of the
-// link, so the next typed character is not part of the link.
+// After saving a link, the cursor sits just after its last character.
+// With inclusive: false, users can keep typing there without extending
+// the link, even when it's the last thing in the document.
+// https://github.com/ueberdosis/tiptap/issues/2572#issuecomment-1055827817
 const CustomLinkExtension = Link.extend({
   inclusive: false,
 });

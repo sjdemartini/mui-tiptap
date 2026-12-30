@@ -1,4 +1,3 @@
-/// <reference types="@tiptap/extension-link" />
 import { styled, useThemeProps, type SxProps } from "@mui/material/styles";
 import { clsx } from "clsx";
 import { useRichTextEditorContext } from "../context";
@@ -18,7 +17,7 @@ import {
   type LinkBubbleMenuClassKey,
   type LinkBubbleMenuClasses,
 } from "./LinkBubbleMenu.classes";
-import { saveLink } from "./saveLink";
+import { saveLink } from "./linkEditing";
 import ViewLinkMenuContent, {
   type ViewLinkMenuContentProps,
 } from "./ViewLinkMenuContent";
@@ -120,9 +119,9 @@ export default function LinkBubbleMenu(inProps: LinkBubbleMenuProps) {
         editor={editor}
         onCancel={editor.commands.closeLinkBubbleMenu}
         onSave={({ text, link }) => {
-          saveLink(editor, text, link);
-
-          editor.commands.closeLinkBubbleMenu();
+          if (saveLink(editor, text, link)) {
+            editor.commands.closeLinkBubbleMenu();
+          }
         }}
         labels={labels}
         formatHref={formatHref}
