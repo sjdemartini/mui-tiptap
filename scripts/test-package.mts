@@ -10,7 +10,7 @@ type Exports = Record<string, unknown>;
 // Use Node's own resolver. Vitest can transform imports before Node gets a
 // chance to apply the package conditions.
 for (const id of entryPoints) {
-  await test(`${id} shares its exports between import and require`, async () => {
+  void test(`${id} shares its exports between import and require`, async () => {
     const cjs = loadCjs(id) as Exports;
     const esm = (await import(id)) as Exports;
     assert.equal(esm.default, cjs);
@@ -20,7 +20,7 @@ for (const id of entryPoints) {
   });
 }
 
-await test("Vite's module condition supports both default and named imports", async () => {
+void test("Vite's module condition supports both default and named imports", async () => {
   const server = await createServer({
     configFile: false,
     server: { middlewareMode: true, hmr: false, watch: null },
