@@ -193,7 +193,8 @@ jobs:
         # we could integrate with Codecov or something.
         run: pnpm run test:coverage
 
-      - name: Validate the build's packaging CJS and ESM compatibility
-        run: |
-          pnpm exec attw --pack
-          node --test scripts/test-package.mts
+      - name: Check package types and exports with attw
+        run: pnpm exec attw --pack
+
+      - name: Test package imports in Node and Vite
+        run: node --test scripts/test-package.mts
