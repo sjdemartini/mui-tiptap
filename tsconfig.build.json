@@ -3,8 +3,9 @@
   "include": ["./src"],
   "exclude": ["./src/demo", "./src/**/__tests__"],
   "compilerOptions": {
-    "module": "CommonJS",
+    "target": "ES2018",
+    "module": "ES2020",
     "moduleResolution": "node",
-    "outDir": "./dist/cjs"
+    "outDir": "./dist/esm"
   }
 }

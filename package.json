@@ -24,25 +24,25 @@
   "files": [
     "dist"
   ],
-  "types": "./dist/cjs/index.d.ts",
+  "types": "./dist/esm/index.d.ts",
   "main": "dist/cjs/index.js",
-  "module": "dist/esm/index.js",
+  "module": "dist/esm/entry.js",
   "exports": {
     ".": {
-      "types": "./dist/cjs/index.d.ts",
-      "module": "./dist/esm/index.js",
+      "types": "./dist/esm/index.d.ts",
+      "module": "./dist/esm/entry.js",
       "default": "./dist/cjs/index.js"
     },
     "./icons": {
-      "types": "./dist/cjs/icons/index.d.ts",
-      "module": "./dist/esm/icons/index.js",
+      "types": "./dist/esm/icons/index.d.ts",
+      "module": "./dist/esm/icons/entry.js",
       "default": "./dist/cjs/icons/index.js"
     }
   },
   "typesVersions": {
     "*": {
       "icons": [
-        "./dist/cjs/icons/index.d.ts"
+        "./dist/esm/icons/index.d.ts"
       ],
       "*": [
         "*"
@@ -59,7 +59,7 @@
   },
   "sideEffects": false,
   "scripts": {
-    "build": "pnpm run clean:build && tsc --project tsconfig.build.json && tsc --project tsconfig.build-esm.json",
+    "build": "pnpm run clean:build && tsc --project tsconfig.build.json && esbuild \"dist/esm/**/*.js\" --platform=node --format=cjs --target=es2015 --outdir=dist/cjs",
     "clean:build": "rimraf dist coverage",
     "example": "pnpm build && pnpm example:install && pnpm --dir ./example run dev",
     "example:install": "rimraf ./example/node_modules && pnpm --dir ./example install",
@@ -158,6 +158,7 @@
     "@vitest/coverage-v8": "^4.1.12",
     "@vitest/ui": "^4.1.12",
     "cspell": "^9.1.2",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.5",
     "eslint-import-resolver-typescript": "^v4.4.4",
