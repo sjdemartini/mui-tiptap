@@ -26,16 +26,18 @@
   ],
   "types": "./dist/cjs/index.d.ts",
   "main": "dist/cjs/index.js",
-  "module": "dist/esm/index.js",
+  "module": "dist/esm/entry.js",
   "exports": {
     ".": {
-      "types": "./dist/cjs/index.d.ts",
-      "module": "./dist/esm/index.js",
+      "module": "./dist/esm/entry.js",
+      "import": "./dist/cjs/entry.mjs",
+      "require": "./dist/cjs/index.js",
       "default": "./dist/cjs/index.js"
     },
     "./icons": {
-      "types": "./dist/cjs/icons/index.d.ts",
-      "module": "./dist/esm/icons/index.js",
+      "module": "./dist/esm/icons/entry.js",
+      "import": "./dist/cjs/icons/entry.mjs",
+      "require": "./dist/cjs/icons/index.js",
       "default": "./dist/cjs/icons/index.js"
     }
   },
@@ -59,7 +61,7 @@
   },
   "sideEffects": false,
   "scripts": {
-    "build": "pnpm run clean:build && tsc --project tsconfig.build.json && tsc --project tsconfig.build-esm.json",
+    "build": "pnpm run clean:build && tsc --project tsconfig.build.json && tsc --project tsconfig.build-esm.json && node scripts/build-entries.mts",
     "clean:build": "rimraf dist coverage",
     "example": "pnpm build && pnpm example:install && pnpm --dir ./example run dev",
     "example:install": "rimraf ./example/node_modules && pnpm --dir ./example install",

@@ -32,7 +32,7 @@ export default defineConfig(
     },
   },
   {
-    files: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"],
+    files: ["**/*.{js,jsx,mjs,cjs,ts,tsx}", "scripts/*.mts"],
     extends: [
       js.configs.recommended,
       ...tseslint.configs.recommendedTypeChecked,
